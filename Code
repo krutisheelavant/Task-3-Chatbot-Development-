@@ -1,0 +1,72 @@
+import numpy as np
+
+intents = {
+    "greeting": {
+        "patterns": ["hello", "hi", "hey", "good morning", "good evening", "how are you"],
+        "responses": ["Hello!", "Hi there!", "Hey! How can I help you?"]
+    },
+    "goodbye": {
+        "patterns": ["bye", "goodbye", "see you", "talk to you later"],
+        "responses": ["Goodbye!", "See you soon!", "Take care!"]
+    },
+    "thanks": {
+        "patterns": ["thanks", "thank you", "much appreciated"],
+        "responses": ["You're welcome!", "No problem!", "Glad to help!"]
+    },
+    "name": {
+        "patterns": ["what is your name", "your name", "who are you"],
+        "responses": ["I'm a chatbot!", "You can call me Chatty!"]
+    },
+    "age": {
+        "patterns": ["how old are you", "what is your age"],
+        "responses": ["I'm timeless.", "I was created just now, again!"]
+    },
+    "weather": {
+        "patterns": ["how is the weather", "what's the weather", "tell me the weather"],
+        "responses": ["I can't feel weather, but I hope it's sunny where you are!"]
+    },
+    "creator": {
+        "patterns": ["who created you", "who is your creator", "who made you"],
+        "responses": ["I was created by a smart human like you!", "I'm a product of code."]
+    },
+    "joke": {
+        "patterns": ["tell me a joke", "make me laugh", "say something funny"],
+        "responses": ["Why don’t robots take vacations? They don’t need a break!", "I would tell you a joke about AI, but it might go over your head."]
+    },
+    "help": {
+        "patterns": ["help me", "i need help", "can you help"],
+        "responses": ["Of course! Ask me anything.", "I'm here to help—what do you need?"]
+    }
+}
+
+# Function to match the best intent based on word overlap score
+def get_intent(user_input):
+    user_words = set(user_input.lower().split())
+    best_intent = None
+    max_matches = 0
+
+    for intent, data in intents.items():
+        pattern_words = set()
+        for pattern in data["patterns"]:
+            pattern_words.update(pattern.lower().split())
+        matches = len(user_words & pattern_words)
+        if matches > max_matches:
+            max_matches = matches
+            best_intent = intent
+
+    return best_intent if max_matches > 0 else None
+
+def get_response(intent):
+    if intent and intent in intents:
+        return np.random.choice(intents[intent]["responses"])
+    return "Sorry, I didn't understand that. Try asking something else!"
+
+# Chat loop
+print("Chatbot: Hello! Type 'quit' to exit.")
+while True:
+    user_input = input("You: ")
+    if user_input.lower() == "quit":
+        print("Chatbot: Bye! Take care.")
+        break
+    intent = get_intent(user_input)
+    print("Chatbot:", get_response(intent))
